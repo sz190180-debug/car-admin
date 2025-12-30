@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.system.mapper.TDeviceClientMapper">
+
+    <select id="myPageList" resultType="org.jeecg.modules.system.dto.rsp.MyDeviceClientRspDto">
+        select t1.*,
+               t0.return_status,
+               t0.return_time
+        from t_device_client t0
+                 left join t_device t1 on t0.device_id = t1.id
+        where t0.user_id = #{item.userId}
+    </select>
+
+    <select id="myDevicePageList" resultType="org.jeecg.modules.system.dto.rsp.MyDeviceClientRspDto">
+        select t1.*,
+        t0.return_status,
+        t0.return_time
+        from t_device_client t0
+        left join t_device t1 on t0.device_id = t1.id
+        where t0.user_id = #{item.userId}
+        <if test="item.seq != null">
+            AND t1.seq like concat(concat('%',#{item.seq}),'%')
+        </if>
+    </select>
+</mapper>

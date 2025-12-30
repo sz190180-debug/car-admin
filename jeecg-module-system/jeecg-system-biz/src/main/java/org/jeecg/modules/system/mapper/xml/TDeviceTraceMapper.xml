@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.system.mapper.TDeviceTraceMapper">
+    <select id="myPageList" resultType="org.jeecg.modules.system.dto.rsp.MyDeviceRspDto">
+        select t1.*,
+               t0.out_time,
+               t0.in_time,
+               t0.return_company_name,
+               t0.parent_company_id,
+               t0.parent_company_name,
+               t0.return_status,
+               t0.return_time,
+               t0.return_status_parent,
+               t0.return_time_parent
+        from t_device_trace t0
+                 left join t_device t1 on t0.device_id = t1.id
+        where t0.company_id = #{item.companyId}
+        <if test="item.returnStatus != null">
+            AND t0.return_status = #{item.returnStatus}
+        </if>
+    </select>
+
+    <select id="deviceExpire" resultType="java.lang.Long">
+        SELECT COUNT(*) AS less_30_days_count
+        FROM t_device_client t0
+        LEFT JOIN t_device t1 ON t0.device_id = t1.id
+        WHERE DATEDIFF(t1.active_end_time, CURDATE()) <![CDATA[ < 30 ]]>
+        and t0.enterprise_company_id = #{item.companyId}
+    </select>
+
+    <select id="myDevicePageList" resultType="org.jeecg.modules.system.dto.rsp.MyDeviceRspDto">
+        select t1.*,
+        t0.out_time,
+        t0.in_time,
+        t0.parent_company_id,
+        t0.parent_company_name,
+        t0.return_status,
+        t0.return_time,
+        t0.return_status_parent,
+        t0.return_time_parent,
+        t0.out_status
+        from t_device_trace t0
+        left join t_device t1 on t0.device_id = t1.id
+        where t0.company_id = #{item.companyId}
+        <if test="item.seq != null">
+            AND t1.seq like concat(concat('%',#{item.seq}),'%')
+        </if>
+    </select>
+
+</mapper>

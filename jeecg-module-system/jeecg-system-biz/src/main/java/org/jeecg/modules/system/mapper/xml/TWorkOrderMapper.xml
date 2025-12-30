@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.jeecg.modules.system.mapper.TWorkOrderMapper">
+
+    <select id="pageList" resultType="org.jeecg.modules.system.entity.TWorkOrder">
+        select t0.*
+        from t_work_order t0
+        left join (select device_id from t_device_trace where company_id = #{item.companyId}) t1
+               on t0.device_id = t1.device_id
+        WHERE t1.device_id is not null
+        <if test="item.handlerUserId != null">
+            and t0.handler_user_id = #{item.handlerUserId}
+        </if>
+        <if test="item.status != null">
+            and t0.status = #{item.status}
+        </if>
+    </select>
+
+    <select id="userPageList" resultType="org.jeecg.modules.system.entity.TWorkOrder">
+        select t0.*
+        from t_work_order t0
+                 left join (select device_id from t_device_client where user_id = #{item.contactUserId}) t1
+                           on t0.device_id = t1.device_id
+        WHERE t1.device_id is not null
+        <if test="item.handlerUserId != null">
+            and t0.handler_user_id = #{item.handlerUserId}
+        </if>
+        <if test="item.status != null">
+            and t0.status = #{item.status}
+        </if>
+    </select>
+</mapper>
